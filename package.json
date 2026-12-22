@@ -1,0 +1,26 @@
+{
+  "name": "xen64-tech",
+  "version": "1.0.0",
+  "description": "Xen64 Technologies landing page and brand assets",
+  "private": true,
+  "scripts": {
+    "build": "node tools/reference.mjs && node tools/identity.mjs && node tools/export.mjs && node tools/materials.mjs && node tools/office.cjs",
+    "print": "python tools/print.py",
+    "test": "python qa/check.py && python qa/files.py",
+    "pack:kit": "python tools/package_kit.py"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "UNLICENSED",
+  "type": "commonjs",
+  "dependencies": {
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "@fontsource/inter": "^5.3.2",
+    "docx": "^9.19.0",
+    "esbuild": "^0.28.2",
+    "pptxgenjs": "^4.0.1",
+    "qrcode": "^1.5.4",
+    "sharp": "^0.35.6",
+    "three": "^0.188.0"
+  }
+}

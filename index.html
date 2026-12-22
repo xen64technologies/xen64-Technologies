@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>XEN64 Technologies — Hardware &amp; Software Prototyping</title>
+  <meta name="description" content="Build a working hardware or software prototype with XEN64 Technologies. Project guidance for students and engineering support for industry teams.">
+  <meta name="theme-color" content="#000000">
+  <meta property="og:image" content="assets/preview.jpg">
+  <link rel="icon" href="assets/favicon.svg">
+  <link rel="preload" href="assets/core.webp" as="image">
+  <link rel="stylesheet" href="site.css">
+  <script defer src="contact.js"></script>
+  <script defer src="site.js"></script>
+</head>
+<body id="home">
+<svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="up" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v18M5 14l7 7 7-7"/></symbol>
+  <symbol id="cube" viewBox="0 0 24 24"><path d="M12 1 22 6.5v11L12 23 2 17.5v-11ZM2 6.5 12 12l10-5.5M12 12v11"/></symbol>
+  <symbol id="chip" viewBox="0 0 40 40"><rect x="7" y="7" width="26" height="26" rx="4"/><rect x="14" y="14" width="12" height="12" rx="1"/><path d="M13 2v5m7-5v5m7-5v5M13 33v5m7-5v5m7-5v5M2 13h5m-5 7h5m-5 7h5m26-14h5m-5 7h5m-5 7h5"/></symbol>
+  <symbol id="code" viewBox="0 0 40 40"><path d="M11 10 1 20l10 10m18-20 10 10-10 10M24 4l-8 32"/></symbol>
+  <symbol id="signal" viewBox="0 0 40 40"><circle cx="20" cy="18" r="3"/><path d="M20 21v13m-6 2h12M13 10a11 11 0 0 0 0 16m14-16a11 11 0 0 1 0 16M8 5a18 18 0 0 0 0 26M32 5a18 18 0 0 1 0 26"/></symbol>
+  <symbol id="layers" viewBox="0 0 40 40"><path d="m20 2 18 10-18 10L2 12Zm-18 18 18 10 18-10M2 28l18 10 18-10"/></symbol>
+</svg>
+<header>
+  <div class="wrap top">
+    <a href="#home"><img class="logo" src="assets/logo.svg" alt="XEN64 Technologies home"></a>
+    <nav id="nav" aria-label="Main">
+      <a href="#home" aria-current="location">Home</a><a href="#services">Services</a><a href="#projects">Projects</a><a href="#process">Process</a><a href="#faq">FAQ</a>
+    </nav>
+    <button class="btn contact" data-start>Get in touch <svg><use href="#up"/></svg></button>
+    <button id="menu" aria-controls="nav" aria-label="Toggle navigation" aria-expanded="false"><i></i><i></i></button>
+  </div>
+</header>
+<main>
+  <section class="hero">
+    <div class="wrap stage">
+      <div class="art"><img src="assets/core.webp" fetchpriority="high" alt="Chrome X with an electric blue core above a circuit board"></div>
+      <div class="intro">
+        <div class="eyebrow">Hardware &amp; Software Project Development</div>
+        <h1>From idea to<br><span>prototype</span><b>.</b></h1>
+        <p>We build hardware and software projects for students and industry teams. Every build includes a hands-on walkthrough.</p>
+        <div class="buttons"><button class="btn primary" data-start>Start a project <svg><use href="#up"/></svg></button><a class="btn" href="#projects">Explore projects <svg><use href="#down"/></svg></a></div>
+      </div>
+      <button id="view" aria-haspopup="dialog"><svg><use href="#cube"/></svg> View in 3D</button>
+    </div>
+  </section>
+  <section id="services" aria-label="Services">
+    <div class="wrap capabilities">
+      <button data-service="Hardware"><svg><use href="#chip"/></svg><span>Hardware<small>ESP32 &amp; Arduino</small></span></button>
+      <button data-service="Software"><svg><use href="#code"/></svg><span>Software<small>Flutter apps &amp; websites</small></span></button>
+      <button data-service="IoT"><svg><use href="#signal"/></svg><span>IoT &amp; robotics<small>Sensors &amp; automation</small></span></button>
+      <button data-service="AI"><svg><use href="#layers"/></svg><span>AI &amp; vision<small>Computer vision systems</small></span></button>
+    </div>
+  </section>
+  <section class="wrap section" id="projects">
+    <div class="eyebrow">Project concepts</div>
+    <div class="heading"><h2>What we can build<b>.</b></h2>
+      <div class="switch"><button aria-pressed="true" data-audience="Student">For students</button><button aria-pressed="false" data-audience="Industry">For industry</button></div>
+    </div>
+    <div class="split">
+      <figure><img src="assets/kit.webp" alt="Concept for an XEN64 prototype development kit with a board, sensors and cable" loading="lazy"><figcaption>Prototype kit &nbsp; / &nbsp; Concept</figcaption></figure>
+      <div id="examples" aria-live="polite"></div>
+    </div>
+  </section>
+  <section id="process" class="section">
+    <div class="wrap">
+      <div class="eyebrow">Our process</div>
+      <h2>How a build works<b>.</b></h2>
+      <ol>
+        <li><h3>Define the test</h3><p>Tell us what the prototype should prove, who will use it, and what you already have.</p></li>
+        <li><h3>Plan the build</h3><p>Choose components and software together. Agree on deliverables, cost, and timing before work begins.</p></li>
+        <li><h3>Build and test</h3><p>Review a working version, check it against the original goal, and decide what needs another pass.</p></li>
+        <li><h3>Hand it over</h3><p>Walk through the demo and get the agreed files, setup notes, and test results to keep building.</p></li>
+      </ol>
+    </div>
+  </section>
+  <section class="wrap section split" id="about">
+    <div><div class="eyebrow">About Xen64</div><h2>Built in Erode<b>.</b></h2></div>
+    <p>Founded by Tamilselvan G, Xen64 Technologies is an MSME-registered project development center in Erode, Tamil Nadu. We build every project in-house. At handover, we walk you through the design, code, and tests so you can explain how your prototype works and adapt it yourself.</p>
+  </section>
+  <section class="wrap section split" id="faq">
+    <div><div class="eyebrow">FAQ</div><h2>Before we start<b>.</b></h2></div>
+    <div>
+      <details><summary>Can I bring a half-finished project?</summary><p>Yes. Describe what works, where you’re stuck, and the parts or software you’ve already tried. We can focus on that step.</p></details>
+      <details><summary>How do you work with students?</summary><p>We guide you through design choices, debugging, and testing so you can build and explain your own project. Tell us about any course rules or submission requirements.</p></details>
+      <details><summary>Can you build an industrial proof of concept?</summary><p>Yes. Start with one measurable goal, such as logging machine downtime. Include any constraints on connectivity, data access, or existing equipment. Production deployment and certification need a separate scope.</p></details>
+      <details><summary>What will my prototype cost?</summary><p>That depends on parts, fabrication, software, and testing. Add your budget range and deadline to the brief so we can propose a first version that fits.</p></details>
+      <details><summary>Will I get the source files?</summary><p>Include any code, drawings, bill of materials, or documentation you need in your brief. We’ll agree on handover files and ownership before starting.</p></details>
+    </div>
+  </section>
+  <section id="contact"><div class="wrap"><h2>Have an idea<b>?</b></h2><button class="btn primary" data-start>Start a project <svg><use href="#up"/></svg></button></div></section>
+</main>
+<footer class="wrap"><img class="logo" alt="XEN64 Technologies" src="assets/logo.svg"><span>© 2026 Xen64 Technologies<br>Erode, Tamil Nadu 638315</span><div id="direct" hidden></div><a href="#home">Back to top ↑</a></footer>
+<dialog id="viewer" aria-labelledby="model-title">
+  <button class="close" aria-label="Close">×</button>
+  <h3 id="model-title">XEN64 in 3D</h3>
+  <div id="frame">Loading model…</div>
+  <div class="model-options"><div class="switch"><button data-model="0" aria-pressed="true">X</button><button data-model="1" aria-pressed="false">XEN64</button></div><button id="reset">Reset view</button></div>
+  <p id="rotate">Drag to rotate. Scroll or pinch to zoom.</p>
+  <a class="textlink" id="model-download" href="assets/x.glb" download>Download model (.glb) ↓</a>
+</dialog>
+<dialog id="service" aria-labelledby="service-title">
+  <button class="close" aria-label="Close">×</button><div class="eyebrow">Services</div>
+  <h3 id="service-title"></h3><p></p><button class="btn primary" data-start>Start a project <svg><use href="#up"/></svg></button>
+</dialog>
+<dialog id="brief" aria-labelledby="brief-title">
+  <button class="close" aria-label="Close">×</button>
+  <div class="eyebrow">XEN64 Technologies</div>
+  <h3 id="brief-title">Start a project</h3>
+  <div id="direct-links"></div>
+  <form>
+    <div class="pair">
+      <label>I'm a<select name="audience"><option value="Student">Student</option><option value="Industry">Industry professional</option></select></label>
+      <label>Project type<select name="type"><option>Not sure yet</option><option>Hardware</option><option>Software</option><option value="IoT">IoT &amp; robotics</option><option value="AI">AI &amp; vision</option></select></label>
+    </div>
+    <label>Project idea<textarea name="idea" required rows="4" maxlength="1600" placeholder="What should it do? Include parts, deadlines or a budget if you have them."></textarea></label>
+    <div class="pair">
+      <label>Your name<input name="person" autocomplete="name" required maxlength="80"></label>
+      <label>Your email<input name="email" type="email" autocomplete="email" required maxlength="120"></label>
+    </div>
+    <p id="delivery"></p>
+    <div class="buttons"><button class="btn primary" type="submit">Open email ↗</button><button class="textlink" type="submit" value="copy">Copy brief</button></div>
+    <div role="status" id="message"></div>
+  </form>
+</dialog>
+</body>
+</html>
