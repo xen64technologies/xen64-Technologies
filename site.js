@@ -83,6 +83,7 @@ function showExamples(value){
 }
 for(const button of $$('[data-audience]'))button.onclick=()=>showExamples(button.dataset.audience)
 showExamples(audience)
+$('#direct-links').after($('footer .social-links').cloneNode(true))
 for (const el of [$('#direct'),$('#direct-links')]){
   el.hidden=false
   for(const [name,link] of [[email,'mailto:'+email],[phone,'tel:'+phone.replaceAll(' ','')]]){
