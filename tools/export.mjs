@@ -16,3 +16,4 @@ for (const full of [true,false]){
 }
 copyFileSync('node_modules/three/LICENSE','assets/three-license.txt')
 await build({entryPoints:['tools/viewer.mjs'],bundle:true,minify:true,outfile:'assets/viewer.js'})
+await build({entryPoints:['tools/sentinel.mjs'],bundle:true,minify:true,outfile:'assets/sentinel.js'})

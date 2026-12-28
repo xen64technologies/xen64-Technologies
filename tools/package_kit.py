@@ -28,7 +28,7 @@ for glb in Path('brand/models').glob('*.glb'):
     print(glb, len(obj['meshes']),'meshes')
 def files(path):
     return [p for p in Path(path).rglob('*') if p.is_file() and '__pycache__' not in p.parts]
-web=[Path(f) for f in ['index.html','site.css','site.js','contact.js']]+[p for p in files('assets') if p.name not in ('wear.webp','studio.webp')]
+web=[Path(f) for f in ['index.html','projects.html','site.css','site.js','contact.js']]+[p for p in files('assets') if p.name not in ('wear.webp','studio.webp','robot.js','robot-preview.webp','led.mp4','esp32.mp4','control.webp','embedded.webp','vision.webp','levitate.webp')]
 kit=files('assets')+files('brand')+files('tools')+list(Path('qa').glob('*.py'))+[p for p in Path().iterdir() if p.is_file() and p.suffix in ['.json','.md','.html','.js','.css']]
 for name,items in [('Website',web),('Launch-Kit',kit)]:
     path=Path('Xen64-'+name+'.zip')

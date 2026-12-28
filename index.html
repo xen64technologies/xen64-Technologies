@@ -8,60 +8,303 @@
   <meta name="theme-color" content="#000000">
   <meta property="og:image" content="assets/preview.jpg">
   <link rel="icon" href="assets/favicon.svg">
-  <link rel="preload" href="assets/core.webp" as="image">
   <link rel="stylesheet" href="site.css">
   <script defer src="contact.js"></script>
+  <script defer src="assets/enquiry.js"></script>
+  <script defer src="assets/projects.js"></script>
+  <script defer src="assets/catalog.js"></script>
+  <link rel="preload" href="assets/sentinel.webp" as="image">
   <script defer src="site.js"></script>
 </head>
 <body id="home">
+<div class="splash" aria-hidden="true" hidden><img alt="" src="assets/logo.svg"><i></i></div>
+<script>
+  try {
+    if (!location.hash && !sessionStorage.getItem('xen-intro') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const intro = document.querySelector('.splash')
+      intro.hidden = false
+      const skip = () => intro.hidden = true
+      for (const event of ['keydown','pointerdown','scroll']) addEventListener(event, skip, {once:true})
+      setTimeout(skip, 1250)
+      sessionStorage.setItem('xen-intro','1')
+    }
+  } catch { /* Storage may be disabled. */ }
+</script>
 <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
   <symbol id="up" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
   <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v18M5 14l7 7 7-7"/></symbol>
   <symbol id="cube" viewBox="0 0 24 24"><path d="M12 1 22 6.5v11L12 23 2 17.5v-11ZM2 6.5 12 12l10-5.5M12 12v11"/></symbol>
-  <symbol id="chip" viewBox="0 0 40 40"><rect x="7" y="7" width="26" height="26" rx="4"/><rect x="14" y="14" width="12" height="12" rx="1"/><path d="M13 2v5m7-5v5m7-5v5M13 33v5m7-5v5m7-5v5M2 13h5m-5 7h5m-5 7h5m26-14h5m-5 7h5m-5 7h5"/></symbol>
-  <symbol id="code" viewBox="0 0 40 40"><path d="M11 10 1 20l10 10m18-20 10 10-10 10M24 4l-8 32"/></symbol>
-  <symbol id="signal" viewBox="0 0 40 40"><circle cx="20" cy="18" r="3"/><path d="M20 21v13m-6 2h12M13 10a11 11 0 0 0 0 16m14-16a11 11 0 0 1 0 16M8 5a18 18 0 0 0 0 26M32 5a18 18 0 0 1 0 26"/></symbol>
-  <symbol id="layers" viewBox="0 0 40 40"><path d="m20 2 18 10-18 10L2 12Zm-18 18 18 10 18-10M2 28l18 10 18-10"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></symbol>
+  <defs>
+    <clipPath id="board-edge">
+      <rect x="249" y="29" width="186" height="339" rx="14"/>
+      <rect x="308" y="346" width="68" height="30"/>
+    </clipPath>
+    <clipPath id="probe-edge">
+      <rect x="50" y="91" width="103" height="156" rx="13"/>
+      <rect x="77" y="237" width="50" height="48"/>
+    </clipPath>
+    <linearGradient id="rotor" x1="0" y1="0" x2=".8" y2="1">
+      <stop stop-color="#a6f4ff"/><stop offset=".23" stop-color="#219aff"/>
+      <stop offset=".63" stop-color="#1949c0"/><stop offset="1" stop-color="#050d29"/>
+    </linearGradient>
+    <linearGradient id="steel" x2=".83" y2="1">
+      <stop stop-color="#728399"/><stop offset=".18" stop-color="#edf8ff"/>
+      <stop offset=".48" stop-color="#5b7294"/><stop offset=".6" stop-color="#e0ebff"/>
+      <stop offset=".98" stop-color="#253756"/>
+    </linearGradient>
+    <radialGradient id="socket"><stop stop-color="#2677e0"/><stop offset=".82" stop-color="#06112a"/><stop offset="1" stop-color="#030612"/></radialGradient>
+    <path id="blade" d="M48 43Q28 30 41 9Q55 1 69 10Q48 22 55 42Z" fill="url(#rotor)" stroke="#51b7ff" stroke-width=".5"/>
+  </defs>
+  <symbol id="impeller" viewBox="0 0 100 100">
+    <use href="#blade" transform="rotate(0 50 50)"/>
+    <use href="#blade" transform="rotate(45 50 50)"/>
+    <use href="#blade" transform="rotate(90 50 50)"/>
+    <use href="#blade" transform="rotate(135 50 50)"/>
+    <use href="#blade" transform="rotate(180 50 50)"/>
+    <use href="#blade" transform="rotate(225 50 50)"/>
+    <use href="#blade" transform="rotate(270 50 50)"/>
+    <use href="#blade" transform="rotate(315 50 50)"/>
+    <circle cx="50" cy="50" r="13" fill="url(#steel)" stroke="#142a52" stroke-width="1"/>
+    <circle cx="50" cy="50" r="11" fill="#060f24" stroke="#1d70d8" stroke-width=".7"/>
+    <path d="M45 44 51 49 56 45 52 51 55 56 50 52 43 57 48 50Z" fill="#e3f5ff" stroke="none"/>
+  </symbol>
+  <symbol id="wireless" viewBox="0 0 32 32">
+    <path d="M2 11q14-14 28 0M7 16q9-9 18 0M11 21q5-5 10 0M18 26a2 2 0 1 1-4 0 2 2 0 0 1 4 0"/>
+  </symbol>
 </svg>
 <header>
   <div class="wrap top">
     <a href="#home"><img class="logo" src="assets/logo.svg" alt="XEN64 Technologies home"></a>
     <nav id="nav" aria-label="Main">
-      <a href="#home" aria-current="location">Home</a><a href="#services">Services</a><a href="#projects">Projects</a><a href="#process">Process</a><a href="#faq">FAQ</a>
+      <a href="#home" aria-current="location">Home</a><a href="#services">Projects</a><a href="#projects">Demos</a><a href="#lab" class="lab-link">Lab</a><a href="#process">Process</a><a href="#about">About</a><a href="#faq">FAQ</a>
     </nav>
     <button class="btn contact" data-start>Get in touch <svg><use href="#up"/></svg></button>
     <button id="menu" aria-controls="nav" aria-label="Toggle navigation" aria-expanded="false"><i></i><i></i></button>
   </div>
 </header>
 <main>
-  <section class="hero">
-    <div class="wrap stage">
-      <div class="art"><img src="assets/core.webp" fetchpriority="high" alt="Chrome X with an electric blue core above a circuit board"></div>
-      <div class="intro">
-        <div class="eyebrow">Hardware &amp; Software Project Development</div>
-        <h1>From idea to<br><span>prototype</span><b>.</b></h1>
-        <p>We build hardware and software projects for students and industry teams. Every build includes a hands-on walkthrough.</p>
-        <div class="buttons"><button class="btn primary" data-start>Start a project <svg><use href="#up"/></svg></button><a class="btn" href="#projects">Explore projects <svg><use href="#down"/></svg></a></div>
+  <section class="hero" aria-label="Xen64 studio highlights" aria-roledescription="carousel">
+    <div class="art" aria-hidden="true">
+      <div class="shot active brand-art">
+        <img src="assets/sentinel.webp" alt="" fetchpriority="high">
+        <canvas id="sentinel"></canvas>
       </div>
-      <button id="view" aria-haspopup="dialog"><svg><use href="#cube"/></svg> View in 3D</button>
+      <div class="shot hardware-shot"></div>
+      <div class="shot phone-shot">
+        <div class="phone-orbit"></div>
+        <div class="remote-temp"></div>
+        <div class="remote-state"><svg><use href="#wireless"/></svg><span></span></div>
+      </div>
+    </div>
+    <canvas id="sparks" aria-hidden="true"></canvas>
+    <div class="wrap stage">
+      <div class="intro">
+        <div id="story" aria-live="polite" aria-atomic="true">
+          <div class="eyebrow">Robotics, hardware &amp; software</div>
+          <h1>From idea to<br><span>prototype.</span></h1>
+          <p>We build robots, smart devices and connected apps for students and industry teams.</p>
+        </div>
+        <div class="trial" hidden>
+          <div class="heat">
+          <label for="slide-temp">Room temperature <output for="slide-temp">32°C</output></label>
+          <input id="slide-temp" type="range" min="16" max="44" value="32" aria-valuetext="32 degrees Celsius">
+        </div>
+        </div>
+        <div class="buttons">
+          <button class="btn primary" data-start>Start a project <svg><use href="#up"/></svg></button>
+          <a id="browse" href="#services">Browse projects <svg><use href="#down"/></svg></a>
+          <a href="#lab" id="see-lab" hidden>Try full demo <svg><use href="#down"/></svg></a>
+        </div>
+      </div>
+      <div class="controls">
+        <a class="explore" href="#services"><i aria-hidden="true"></i> Scroll to explore</a>
+        <button id="remote-switch" class="wifi-toggle" aria-pressed="true" aria-label="Simulated Wi-Fi connection" hidden>
+          <svg><use href="#wireless"/></svg><span>Disconnect Wi-Fi</span>
+        </button>
+        <div class="pages">
+          <span class="counter"><strong>01</strong><i></i>03</span>
+          <button class="round" aria-label="Previous highlight" id="prev"><svg><use href="#arrow"/></svg></button>
+          <button class="round" aria-label="Next highlight" id="next"><svg><use href="#arrow"/></svg></button>
+        </div>
+      </div>
     </div>
   </section>
-  <section id="services" aria-label="Services">
-    <div class="wrap capabilities">
-      <button data-service="Hardware"><svg><use href="#chip"/></svg><span>Hardware<small>ESP32 &amp; Arduino</small></span></button>
-      <button data-service="Software"><svg><use href="#code"/></svg><span>Software<small>Flutter apps &amp; websites</small></span></button>
-      <button data-service="IoT"><svg><use href="#signal"/></svg><span>IoT &amp; robotics<small>Sensors &amp; automation</small></span></button>
-      <button data-service="AI"><svg><use href="#layers"/></svg><span>AI &amp; vision<small>Computer vision systems</small></span></button>
+  <div class="tech-strip" aria-label="Technologies we work with"><div class="stack"></div></div>
+  <section class="wrap section" id="services">
+    <div class="eyebrow">Project catalog</div>
+    <div class="heading">
+      <h2>What we build<b>.</b></h2>
+      <a class="textlink" href="projects.html">View all 110 projects <svg><use href="#up"/></svg></a>
+    </div>
+    <div class="category-tools">
+      <div class="switch" role="group" aria-label="Project type">
+        <button data-filter="All" aria-pressed="true">All</button>
+        <button data-filter="Hardware" aria-pressed="false">Hardware</button>
+        <button data-filter="Software" aria-pressed="false">Software</button>
+      </div>
+      <div class="category-status">
+        <span id="category-count"></span>
+        <button id="category-motion" class="round" aria-label="Pause category rotation">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="category-stage" role="region" aria-label="Project categories" aria-roledescription="carousel">
+      <button class="round" aria-label="Previous category" id="category-prev"><svg><use href="#arrow"/></svg></button>
+      <div id="categories"></div>
+      <button class="round" aria-label="Next category" id="category-next"><svg><use href="#arrow"/></svg></button>
     </div>
   </section>
   <section class="wrap section" id="projects">
     <div class="eyebrow">Project concepts</div>
-    <div class="heading"><h2>What we can build<b>.</b></h2>
+    <div class="heading"><h2>Try a prototype<b>.</b></h2>
       <div class="switch"><button aria-pressed="true" data-audience="Student">For students</button><button aria-pressed="false" data-audience="Industry">For industry</button></div>
     </div>
     <div class="split">
-      <figure><img src="assets/kit.webp" alt="Concept for an XEN64 prototype development kit with a board, sensors and cable" loading="lazy"><figcaption>Prototype kit &nbsp; / &nbsp; Concept</figcaption></figure>
-      <div id="examples" aria-live="polite"></div>
+      <div class="sim" role="group" aria-labelledby="sim-title">
+        <div class="sim-label">Simulation <span id="sim-title"></span></div>
+        <div class="demo-scene">
+          <div class="demo-picture" aria-hidden="true"></div>
+          <div class="gauge">
+          <svg viewBox="0 0 240 240" aria-hidden="true">
+            <circle cx="120" cy="120" r="108" pathLength="100" stroke-dasharray=".28 1.72"/>
+            <circle cx="120" cy="120" r="95" pathLength="100" stroke-dasharray="75 100"/>
+            <circle id="level" cx="120" cy="120" r="95" pathLength="100"/>
+          </svg>
+          <div><output for="sample" id="reading"></output><div id="response"></div></div>
+        </div>
+        </div>
+        <label for="sample" id="parameter"></label>
+        <input id="sample" type="range" aria-describedby="hint">
+        <p id="hint"></p>
+      </div>
+      <div id="examples"></div>
+    </div>
+  </section>
+  <section id="lab">
+    <div class="wrap section thermal">
+      <div class="eyebrow">Interactive lab &nbsp; / &nbsp; IoT simulation</div>
+      <div class="heading">
+        <h2>Follow the signal<b>.</b></h2>
+        <button class="btn wifi-toggle" aria-pressed="true" aria-label="Simulated Wi-Fi connection">
+          <svg><use href="#wireless"/></svg><span>Disconnect Wi-Fi</span>
+        </button>
+      </div>
+      <div class="network" aria-hidden="true">
+        <div class="cooler">
+            <svg viewBox="0 0 700 458" class="hardware" aria-hidden="true">
+              <path class="wire-base" d="M85 281v72h81l37-37h81M102 281v44h50l41-41h91M119 281v18h24l36-36h105M424 179h52l34-34h42M424 214h50l34-34h44M424 240h60l27 27h41"/>
+              <path class="wire-hot packet" d="M102 281v44h50l41-41h91"/>
+              <path class="wire-hot packet pwm" d="M424 214h50l34-34h44"/>
+              <image clip-path="url(#probe-edge)" href="assets/lab-sensor.webp" x="31" y="79" width="142" height="213"/>
+              <image clip-path="url(#board-edge)" href="assets/lab-board.webp" x="219" y="18" width="246" height="369"/>
+              <circle class="status-glow" cx="342" cy="293" r="4"/>
+              <g transform="translate(502 116)" stroke-width="1">
+                <rect width="180" height="180" rx="20" fill="url(#steel)" stroke="#8393b3"/>
+                <rect x="3" y="3" width="174" height="174" rx="18" fill="#101b30" stroke="#323e52"/>
+                <circle cx="90" cy="90" r="83" fill="url(#socket)" stroke="#283d6a" stroke-width="4"/>
+                <circle cx="90" cy="90" r="81" stroke="#337aff"/>
+                <use href="#impeller" width="174" height="174" x="3" y="3" class="rotating"/>
+                <circle cx="14" cy="14" r="5" fill="url(#steel)" stroke="#0a101a"/>
+                <circle cx="14" cy="166" r="5" fill="url(#steel)" stroke="#0a101a"/>
+                <circle cx="166" cy="14" r="5" fill="url(#steel)" stroke="#0a101a"/>
+                <circle cx="166" cy="166" r="5" fill="url(#steel)" stroke="#0a101a"/>
+              </g>
+              <text x="102" y="63" class="sensor-readout"></text>
+              <text x="592" y="336" class="fan-readout"></text>
+              <text x="102" y="425">Sensor</text>
+              <text x="342" y="425">ESP32</text>
+              <text x="592" y="425">Fan</text>
+            </svg>
+          </div>
+        <div class="air"><svg><use href="#wireless"/></svg></div>
+        <div class="handset">
+            <div class="display">
+              <div class="phone-nav">XEN64 <svg><use href="#wireless"/></svg></div>
+              <div class="phone-title">Studio fan</div>
+              <div class="phone-link"></div>
+              <div class="phone-motor"><svg viewBox="0 0 100 100"><use href="#impeller" class="rotating"/></svg></div>
+              <div class="phone-state"></div>
+              <div class="phone-temp"></div>
+              <svg viewBox="0 0 200 44" class="trend" preserveAspectRatio="none">
+                <path d="M0 22H200" stroke-dasharray="3 5" opacity=".52"/>
+                <polyline/>
+              </svg>
+              <div class="phone-note">Temperature history</div>
+            </div>
+          </div>
+      </div>
+      <div class="thermal-controls">
+        <div class="heat">
+          <label for="room-temp">Room temperature <output for="room-temp">32°C</output></label>
+          <input id="room-temp" type="range" min="16" max="44" value="32" aria-valuetext="32 degrees Celsius">
+        </div>
+        <div role="status"><strong class="diagnosis"></strong><p class="cause"></p></div>
+        <button id="restore" class="textlink">Reset demo <svg viewBox="0 0 24 24"><path d="M4 10a8.5 8.5 0 1 1 1.4 7M4 4v6h6"/></svg></button>
+      </div>
+    </div>
+    <div class="wrap section split">
+      <div>
+        <div class="eyebrow">Interactive lab &nbsp; / &nbsp; Electronics</div>
+        <h2>Light up an LED<b>.</b></h2>
+        <p>How do you dim a light with an on/off signal? A microcontroller switches it on and off rapidly. The longer it stays on in each cycle, the brighter it looks.</p>
+        <div class="lab-input">
+          <label for="duty">PWM duty cycle <output for="duty">65%</output></label>
+          <input type="range" id="duty" min="0" max="100" value="65">
+        </div>
+      </div>
+      <div class="scope">
+        <div class="sim-label">Pulse width modulation <span>Simulation</span></div>
+        <svg viewBox="0 0 550 322" aria-hidden="true" class="schematic">
+          <defs>
+            <linearGradient id="case" x2="0" y2="1">
+              <stop stop-color="#314e77"/><stop offset=".05" stop-color="#132546"/><stop offset=".9" stop-color="#0a1326"/><stop offset="1" stop-color="#030810"/>
+            </linearGradient>
+            <linearGradient id="pins" x2="1" y2="0">
+              <stop stop-color="#708ab2"/><stop offset=".4" stop-color="#dde8f4"/><stop offset="1" stop-color="#50678d"/>
+            </linearGradient>
+            <linearGradient id="glass" x2="1" y2="0">
+              <stop stop-color="#357bda"/><stop offset=".16" stop-color="#072356"/><stop offset=".72" stop-color="#124593"/><stop offset="1" stop-color="#7ccfff"/>
+            </linearGradient>
+            <radialGradient id="light">
+              <stop stop-color="#fff"/><stop offset=".13" stop-color="#7ffaff"/><stop offset=".32" stop-color="#148eff" stop-opacity=".92"/><stop offset="1" stop-color="#004bff" stop-opacity="0"/>
+            </radialGradient>
+            <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+              <path d="M0 24V0H24" stroke="#2a4c76" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <g stroke="url(#pins)" fill="url(#pins)">
+            <path d="M56 53v-17h7v17m-7 137v-19h7v19M54 52H34v7h20m142-7h-20v7h20"/>
+            <path d="M73 53v-17h7v17m-7 137v-19h7v19M54 68H34v7h20m142-7h-20v7h20"/>
+            <path d="M90 53v-17h7v17m-7 137v-19h7v19M54 84H34v7h20m142-7h-20v7h20"/>
+            <path d="M107 53v-17h7v17m-7 137v-19h7v19M54 100H34v7h20m142-7h-20v7h20"/>
+            <path d="M124 53v-17h7v17m-7 137v-19h7v19M54 116H34v7h20m142-7h-20v7h20"/>
+            <path d="M141 53v-17h7v17m-7 137v-19h7v19M54 132H34v7h20m142-7h-20v7h20"/>
+            <path d="M158 53v-17h7v17m-7 137v-19h7v19M54 148H34v7h20m142-7h-20v7h20"/>
+            <path d="M175 53v-17h7v17m-7 137v-19h7v19M54 164H34v7h20m142-7h-20v7h20"/>
+          </g>
+          <rect x="49" y="46" rx="8" width="130" height="130" fill="url(#case)" stroke="#4a6792"/>
+          <circle cx="65" cy="62" r="4" fill="#070d18" stroke="#38517b"/>
+          <text x="114" y="112" text-anchor="middle">MCU</text>
+          <text x="114" y="135" text-anchor="middle" class="minor">PWM OUT</text>
+          <path d="M196 87H244L259 72H296M349 72H363L381 90V170H413V135M196 135H230L282 187H456V135" stroke="#4269a9" stroke-width="4"/>
+          <path class="pulse-track" d="M196 87H244L259 72H296M349 72H363L381 90V170H413V135M456 135V187H282L230 135H196" stroke="#86eeff" stroke-width="3" stroke-dasharray="15 165"/>
+          <rect x="291" y="62" width="60" height="20" rx="6" fill="#b9d9ef" stroke="#d7eeee"/>
+          <path stroke="#142752" stroke-width="6" d="M301 63v18m12-18v18m12-18v18"/>
+          <path stroke="#ad791c" stroke-width="5" d="M342 63v18"/>
+          <path d="M409 141h8v26h-8zM452 141h8v41h-8z" fill="url(#pins)"/>
+          <path d="M390 133V77a44 44 0 0 1 88 0v56Z" fill="url(#glass)" stroke="#52a8f4"/>
+          <rect x="384" y="132" width="100" height="13" rx="5" fill="url(#glass)" stroke="#66bfff"/>
+          <path d="M401 89V76Q401 53 423 47" stroke="#c2e9ff" stroke-width="5"/>
+          <path d="M414 132V92h10l5 7h12l6-12h9v45" stroke="#859fc3" stroke-width="5"/>
+          <circle id="diode" cx="434" cy="93" r="108" fill="url(#light)"/>
+          <rect x="4" y="219" width="542" height="98" rx="7" fill="url(#grid)" stroke="#19375f"/>
+          <text class="minor" x="16" y="250">ON</text><text class="minor" x="16" y="301">OFF</text>
+          <path id="wave" stroke="#43ccff" stroke-width="3"/>
+          <path class="scan" d="M58 221V315" stroke="#41abff" stroke-width="2"/>
+        </svg>
+      </div>
     </div>
   </section>
   <section id="process" class="section">
@@ -77,8 +320,13 @@
     </div>
   </section>
   <section class="wrap section split" id="about">
-    <div><div class="eyebrow">About Xen64</div><h2>Built in Erode<b>.</b></h2></div>
-    <p>Founded by Tamilselvan G, Xen64 Technologies is an MSME-registered project development center in Erode, Tamil Nadu. We build every project in-house. At handover, we walk you through the design, code, and tests so you can explain how your prototype works and adapt it yourself.</p>
+    <div>
+      <div class="eyebrow">About Xen64</div>
+      <h2>Built in Erode<b>.</b></h2>
+      <p>Founded by Tamilselvan G, Xen64 Technologies is an MSME-registered project development center in Erode, Tamil Nadu. We build every project in-house and walk you through the design, code and tests so you can keep building on your own.</p>
+      <button id="view" class="btn" aria-haspopup="dialog"><svg><use href="#cube"/></svg> View our logo in 3D</button>
+    </div>
+    <img class="kit" src="assets/kit.webp" loading="lazy" alt="Concept for an XEN64 prototype kit with a board, sensors and cable">
   </section>
   <section class="wrap section split" id="faq">
     <div><div class="eyebrow">FAQ</div><h2>Before we start<b>.</b></h2></div>
@@ -119,30 +367,6 @@
   <div class="model-options"><div class="switch"><button data-model="0" aria-pressed="true">X</button><button data-model="1" aria-pressed="false">XEN64</button></div><button id="reset">Reset view</button></div>
   <p id="rotate">Drag to rotate. Scroll or pinch to zoom.</p>
   <a class="textlink" id="model-download" href="assets/x.glb" download>Download model (.glb) ↓</a>
-</dialog>
-<dialog id="service" aria-labelledby="service-title">
-  <button class="close" aria-label="Close">×</button><div class="eyebrow">Services</div>
-  <h3 id="service-title"></h3><p></p><button class="btn primary" data-start>Start a project <svg><use href="#up"/></svg></button>
-</dialog>
-<dialog id="brief" aria-labelledby="brief-title">
-  <button class="close" aria-label="Close">×</button>
-  <div class="eyebrow">XEN64 Technologies</div>
-  <h3 id="brief-title">Start a project</h3>
-  <div id="direct-links"></div>
-  <form>
-    <div class="pair">
-      <label>I'm a<select name="audience"><option value="Student">Student</option><option value="Industry">Industry professional</option></select></label>
-      <label>Project type<select name="type"><option>Not sure yet</option><option>Hardware</option><option>Software</option><option value="IoT">IoT &amp; robotics</option><option value="AI">AI &amp; vision</option></select></label>
-    </div>
-    <label>Project idea<textarea name="idea" required rows="4" maxlength="1600" placeholder="What should it do? Include parts, deadlines or a budget if you have them."></textarea></label>
-    <div class="pair">
-      <label>Your name<input name="person" autocomplete="name" required maxlength="80"></label>
-      <label>Your email<input name="email" type="email" autocomplete="email" required maxlength="120"></label>
-    </div>
-    <p id="delivery"></p>
-    <div class="buttons"><button class="btn primary" type="submit">Open email ↗</button><button class="textlink" type="submit" value="copy">Copy brief</button></div>
-    <div role="status" id="message"></div>
-  </form>
 </dialog>
 </body>
 </html>
