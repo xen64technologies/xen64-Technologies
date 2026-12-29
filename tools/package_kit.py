@@ -33,6 +33,7 @@ web += [Path('assets')/name for name in [
     'favicon.svg','logo.svg','preview.jpg','enquiry.js','catalog.js','projects.js',
     'prototype-lab.webp','studio-kit.webp','workbench-demos.webp',
     'viewer.js','core.webp','x.glb','xen64.glb','three-license.txt','inter-license.txt','ibm-plex-mono-license.txt',
+    'space-grotesk-700.woff2','space-grotesk-license.txt',
     'inter-400.woff2','inter-500.woff2','inter-600.woff2','inter-700.woff2','ibm-plex-mono-500.woff2'
 ]]
 web += [Path(f'assets/products-{i}.webp') for i in range(1,12)]
