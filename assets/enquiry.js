@@ -3,10 +3,11 @@ const $$ = selector => document.querySelectorAll(selector)
 const { email, phone } = window.company
 document.body.insertAdjacentHTML("beforeend", `
 <dialog id="brief" aria-labelledby="brief-title">
-  <button class="close" aria-label="Close">×</button>
-  <div class="eyebrow">XEN64 Technologies</div>
-  <h3 id="brief-title">Start a project</h3>
-  <div id="direct-links"></div>
+  <div class="dialog-head">
+    <button class="close" aria-label="Close">×</button>
+    <div class="eyebrow">XEN64 Technologies</div>
+    <h3 id="brief-title">Start a project</h3>
+  </div>
   <form>
     <p id="selection" hidden></p>
     <div class="pair">
@@ -23,6 +24,7 @@ document.body.insertAdjacentHTML("beforeend", `
     <div class="buttons"><button class="btn primary" type="submit">Open email ↗</button><button class="textlink" type="submit" value="copy">Copy brief</button></div>
     <div role="status" id="message"></div>
   </form>
+  <div id="direct-links"></div>
 </dialog>
 `)
 const menu = $('#menu')
@@ -30,8 +32,17 @@ function openNav(open) {
   menu.setAttribute('aria-expanded',open)
   $('#nav').classList.toggle('open',open)
 }
-menu.onclick = () => openNav(!$('#nav').classList.contains('open'))
-document.addEventListener('keydown',e => {if(e.key==='Escape')openNav(false)})
+menu.onclick = () => {
+  const open = !$('#nav').classList.contains('open')
+  openNav(open)
+  if(open) $('#nav a').focus({preventScroll:true})
+}
+document.addEventListener('keydown',e => {
+  if(e.key==='Escape' && $('#nav').classList.contains('open')){
+    openNav(false)
+    menu.focus()
+  }
+})
 document.addEventListener('click', e=>{if(!e.target.closest('#menu'))openNav(false)})
 for (const dialog of $$('dialog')){
   dialog.querySelector('.close').onclick = () => dialog.close()
@@ -69,7 +80,7 @@ brief.addEventListener('close', () => {
 })
 for (const button of $$('[data-start]')) button.onclick=()=>start(button.dataset.type)
 $('#direct-links').after($('footer .social-links').cloneNode(true))
-for (const el of [$('#direct'),$('#direct-links')]){
+for (const el of $$('#direct, #direct-links')){
   el.hidden=false
   for(const [name,link] of [[email,'mailto:'+email],[phone,'tel:'+phone.replaceAll(' ','')]]){
     const a=document.createElement('a')

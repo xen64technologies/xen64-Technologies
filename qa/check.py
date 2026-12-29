@@ -3,45 +3,26 @@ from pathlib import Path
 url=Path('index.html').resolve().as_uri()
 with sync_playwright() as pw:
  b=pw.chromium.launch(channel='chrome',headless=True,args=['--enable-unsafe-swiftshader'])
- p=b.new_page()
+ p=b.new_page(offline=True)
  errors=[]
  p.on("pageerror",lambda e:errors.append(str(e)))
  p.on("console",lambda e:print(e.text[:200]) if e.type=='error' else None)
  p.goto(url)
  p.set_default_timeout(7000)
- p.locator('.splash').wait_for(state='hidden')
- assert p.locator('#robot, #explode, #watch, #led-watch, video').count()==0
- p.locator('.brand-art.live').wait_for()
- assert p.locator('#sentinel').is_visible()
- assert p.locator('.brand-art img').evaluate('img=>img.naturalWidth>0')
- p.emulate_media(reduced_motion='reduce')
- p.locator('.brand-art img').wait_for()
- assert p.locator('#sentinel').is_hidden()
- p.emulate_media(reduced_motion='no-preference')
- p.locator('.brand-art.live').wait_for()
+ assert p.locator('#sentinel, .brand-art, .splash, #robot, #watch, video').count()==0
+ assert p.locator('.lab-photo img').evaluate('img=>img.naturalWidth>1000')
  p.evaluate('document.fonts.ready')
- for w,h in [(1440,900),(390,844),(320,700),(768,1000),(1024,760),(1920,1080)]:
+ for w,h in [(1440,900),(390,844),(320,700),(620,870),(768,1000),(800,1040),(900,760),(1024,760),(1920,1080)]:
   p.set_viewport_size({'width':w,'height':h})
   assert p.evaluate('document.body.scrollWidth') == w, f'Overflow at {w}px'
+  assert p.locator('#browse').evaluate("""button=>{
+   const box=button.getBoundingClientRect()
+   return box.right<=innerWidth && box.left>=0 && box.bottom<=button.closest('.hero').getBoundingClientRect().bottom
+  }""")
   if w in [1440,390,768,1024]:p.screenshot(path=f'qa/screen{w}.png')
  p.set_viewport_size({'width':1280,'height':850})
- p.click('#next')
- assert p.inner_text('h1').endswith('systems.')
- p.locator('#slide-temp').press('Home')
- assert p.text_content('.hardware-shot .fan-readout')=='Fan off'
- p.locator('#slide-temp').press('ArrowRight')
- assert p.input_value('#room-temp')=='17'
- assert p.inner_text('h1').endswith('systems.')
- p.click('#next')
- assert p.inner_text('h1').endswith('dashboards.')
- p.click('#remote-switch')
- assert p.text_content('.phone-shot .phone-state')=='No signal'
- p.locator('#slide-temp').press('End')
- assert p.text_content('.network .fan-readout')=='100% speed'
- assert p.text_content('.network .phone-state')=='No signal'
- p.click('#remote-switch')
- assert p.text_content('.phone-shot .phone-temp')=='44°C'
- p.locator('#next').press('ArrowRight')
+ assert p.locator('#lab, #duty, #see-lab, a[href$="#lab"]').count()==0
+ assert p.locator('.hero .controls, .hero input, .hero .shot').count()==0
  assert p.inner_text('h1').endswith('prototype.')
  for group in ['Student','Industry']:
   p.click('[data-audience='+group+']')
@@ -53,23 +34,6 @@ with sync_playwright() as pw:
    first=p.text_content('#response')
    p.locator('#sample').press('End')
    assert p.text_content('#response')!=first
- p.click('#lab .wifi-toggle')
- assert p.text_content('.network .phone-state')=='No signal'
- assert p.get_attribute('#remote-switch','aria-pressed')=='false'
- p.click('#lab .wifi-toggle')
- assert p.text_content('.network .phone-temp')=='44°C'
- p.click('#restore')
- assert p.input_value('#room-temp')=='32'
- p.locator('#room-temp').press('ArrowLeft')
- p.locator('#room-temp').press('ArrowLeft')
- assert p.text_content('.network .phone-state')=='30% speed'
- p.locator('#room-temp').press('ArrowLeft')
- assert p.text_content('.network .phone-state')=='Fan off'
- p.locator('#duty').press('Home')
- assert p.locator('.lab-input output').text_content()=='0%'
- assert p.locator('#diode').evaluate('e=>e.style.opacity')=='0'
- p.locator('#duty').press('End')
- assert p.locator('#wave').get_attribute('d')=='M58 242h480'
  p.locator('#view').click()
  p.wait_for_timeout(1800)
  p.screenshot(path='qa/3d.png')
@@ -101,38 +65,38 @@ with sync_playwright() as pw:
  p.emulate_media(reduced_motion="reduce")
  p.click('#browse')
  assert p.locator('.topic').count()==11
- p.click('#category-next')
- assert p.get_attribute('.topic.current','href').endswith('category=ai-robotics')
- p.click('#category-prev')
- assert p.get_attribute('.topic.current','href').endswith('category=embedded-iot')
- assert p.is_hidden('#category-motion')
+ assert p.locator('#category-prev').is_disabled()
  for name,total in [('Hardware',6),('Software',5),('All',11)]:
   p.click('[data-filter='+name+']')
   assert p.locator('.topic').count()==total
-  assert p.locator('.topic:visible').count()==5
-  urls=p.locator('.topic').evaluate_all('links=>links.map(a=>a.href)')
+  p.click('#category-next')
+  p.wait_for_function("document.querySelector('#categories').scrollLeft>10")
   p.click('#category-prev')
-  assert p.locator('.topic.current').evaluate('a=>a.href')==urls[-1]
-  p.locator('#category-prev').press('ArrowRight')
-  assert p.locator('.topic.current').evaluate('a=>a.href')==urls[0]
+  p.wait_for_function("document.querySelector('#categories').scrollLeft<=1")
+  p.locator('.topic').first.press('ArrowRight')
+  assert p.locator('.topic').nth(1).evaluate('a=>a===document.activeElement')
+  p.locator('.topic').nth(1).press('ArrowLeft')
  links=p.locator('.topic').evaluate_all('links=>links.map(a=>a.href)')
  p.locator('.topic').first.click()
  assert p.url==links[0]
- p.locator('.splash').wait_for(state='hidden')
  for link in links:
   p.goto(link)
   assert p.locator('.project-card').count()==10
   assert p.evaluate('document.body.scrollWidth')==390
   assert p.input_value('#category')==link.split('=')[-1]
   assert p.evaluate("""async () => {
-   const image = new Image()
-   image.src = document.querySelector('.illustration').style.backgroundImage.split('"')[1]
+   const image = document.querySelector('.product-photo img')
    await image.decode()
    return image.naturalWidth > 1000
   }""")
  p.select_option('#category','')
  p.wait_for_url('**/projects.html')
  assert p.locator('.project-card').count()==110
+ assert p.evaluate("""async () => {
+   const photos = [...document.querySelectorAll('.project-card .product-photo img')]
+   await Promise.all(photos.map(img => {img.loading='eager'; return img.decode()}))
+   return new Set(photos.map(img => img.src+img.style.transform)).size===110
+ }""")
  assert len(set(p.locator('.project-card h2').all_text_contents()))==110
  assert len(set(p.locator('.project-card p').all_text_contents()))==110
  assert p.evaluate("""() => [...document.querySelectorAll('.project-card')].every(card=>{
@@ -160,6 +124,26 @@ with sync_playwright() as pw:
  p.click('header [data-start]')
  assert p.locator('#selection').is_hidden()
  assert p.locator('[name=idea]').evaluate('e=>e.required')
+ p.keyboard.press('Escape')
+ p.click('#menu')
+ p.click('nav a[href="contact.html"]')
+ p.wait_for_url('**/contact.html')
+ assert p.locator('nav [aria-current=page]').inner_text()=='Contact'
+ assert p.get_attribute('#office-phone','href')=='tel:+919944362854'
+ assert p.get_attribute('#office-email','href')=='mailto:xen64technologies@gmail.com'
+ team=p.locator('#team-directory .team-line')
+ assert team.locator('h3').all_text_contents()==['Tamilselvan G','Tharunkumar A','Priyadharshan V']
+ assert team.locator('p').all_text_contents()==['Founder','Co-Founder','CEO']
+ assert team.locator('a').evaluate_all('links=>links.map(a=>a.href)')==['tel:+919944362854','tel:+919629757057','tel:+916381233938']
+ for w in [320,390,768,961,1440]:
+  p.set_viewport_size({'width':w,'height':900})
+  assert p.evaluate('document.body.scrollWidth')==w
+ p.click('header [data-start]')
+ assert p.locator('#brief').is_visible()
+ p.keyboard.press('Escape')
+ p.click('nav a[href="index.html#home"]')
+ p.click('nav a[href="contact.html"]')
+ assert p.locator('#contact-page').is_visible()
  assert not errors,errors
  print('PASS',p.url)
  b.close()

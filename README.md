@@ -8,11 +8,11 @@ Open index.html in a modern browser. All fonts and scripts are local. The 3D vie
 
 The form uses the visitor’s mail app and offers a copy option. There is no backend, inbox connection or automatic submission. Test a draft on your own phone and laptop before launch. Phone links initiate a call in a compatible device.
 
-Publish only the extracted Xen64-Website.zip contents to a static host. Keep index.html, site.css, site.js, contact.js and assets together. No domain or hosting is configured. Once you have an address, set og:image in index.html to the full HTTPS URL of assets/preview.jpg and add a canonical URL. Do not publish the entire working folder.
+Publish only the extracted Xen64-Website.zip contents to a static host. Keep index.html, projects.html, contact.html, site.css, site.js, contact.js and assets together. No domain or hosting is configured. Once you have an address, set og:image in index.html to the full HTTPS URL of assets/preview.jpg and add a canonical URL. Do not publish the entire working folder.
 
 ## Editing
 
-- Update contact.js for phone and email. Edit index.html for on-page copy, address, navigation and metadata. Edit site.js for the project examples and service descriptions. The examples are suggestions. Confirm the proposed scope and FAQ before publishing.
+- Update contact.js for the company phone, email and leadership directory. A role without a direct phone number uses the company inbox. Edit index.html for on-page copy, address, navigation and metadata. Edit site.js for the project examples and service descriptions. The examples are suggestions. Confirm the proposed scope and FAQ before publishing.
 - Logo files are redrawn from the supplied PNG. Compare artwork against brand/source/original.png before large-format fabrication. Use SVG for production. The GLBs are display assets. They have overlapping layers and are unsuitable for direct manufacturing.
 - brand/source/prompts.md records the built-in ImageGen prompts for the four renders. The PNGs in brand/renders are visual concepts. Use the flat logos in brand/logos for production.
 - The HTML guide uses desktop-sized pages. Use the PDF for scaled viewing. The print files use RGB. Confirm colour, stock and trim with your printer. The 95 × 57 mm business card includes 3 mm bleed on each edge around an 89 × 51 mm finished card. All dimensions are nominal. Check a physical proof and QR scan. Other print files have no added bleed.

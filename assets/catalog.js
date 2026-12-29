@@ -1,201 +1,77 @@
-// Categories and projects share one illustration sheet per category.
 (() => {
   const topics = window.xenProjects
   const categoryURL = topic => 'projects.html?category=' + encodeURIComponent(topic.id)
   const number = n => String(n).padStart(2,'0')
   const arrow = '<svg aria-hidden="true"><use href="#up"/></svg>'
 
-  function illustration(topic, index) {
-    const x = index % 5 * 25
-    const y = index < 5 ? 0 : 100
+  // Each locally hosted sheet holds two rows of five project photos.
+  function photo(topic,index) {
+    const x = (index % 5 + .5) * 20
+    const y = index < 5 ? 25 : 75
     const sheet = topics.indexOf(topic) + 1
-    return `<div class="illustration" aria-hidden="true" style="background-image:url(assets/series-${sheet}.webp);background-position:${x}% ${y}%"></div>`
+    return `<div class="product-photo"><img alt="" loading="lazy" decoding="async" src="assets/products-${sheet}.webp" style="transform:translate(-${x}%,-${y}%)"></div>`
   }
 
   function setupRail(rail) {
-    const stage = rail.parentElement
-    const motion = $('#category-motion')
-    const counter = $('#category-count')
+    const prev = $('#category-prev')
+    const next = $('#category-next')
+    const count = $('#category-count')
     const reduced = matchMedia('(prefers-reduced-motion: reduce)')
-    let cards = []
-    let position = 0, target = 0, frame, timer
-    let visible = false, paused = reduced.matches, hovering = false
-    let drag = null, suppressClick = false
+    let step = 0
 
-    // Wrap behind the outer cards, including the five-item Software group.
-    function distance(index) {
-      const n = cards.length
-      return ((index - position + n / 2) % n + n) % n - n / 2
+    function sync() {
+      const end = rail.scrollWidth - rail.clientWidth
+      prev.disabled = rail.scrollLeft <= 1
+      next.disabled = rail.scrollLeft >= end - 1
     }
-    function paint() {
-      cards.forEach(({tile,caption,shade},index) => {
-        const offset = distance(index)
-        const depth = Math.abs(offset)
-        const hidden = depth >= 2.5
-        tile.hidden = hidden
-        if (hidden) return
-        // The gaps narrow toward the edges as each panel turns away.
-        const x = Math.sign(offset) * (104 * depth - 9 * depth * depth)
-        const angle = -Math.sign(offset) * (32 * depth - 6 * depth * depth)
-        const scale = 1 - depth * .123
-        tile.style.transform = `translateX(${x}%) perspective(900px) rotateY(${angle}deg) scale(${scale})`
-        tile.style.setProperty('--side',Math.min(1,Math.max(0,(depth-.55)*2.3)))
-        tile.style.zIndex = Math.round(100 - depth * 30)
-        tile.style.opacity = Math.min(1, (2.5 - depth) * 2)
-        shade.style.opacity = Math.min(.64,depth * .32)
-        caption.style.opacity = Math.max(0,1 - depth * 2.2)
-        caption.style.transform = `translateY(${offset * 50}px)`
-      })
+    function measure() {
+      step = rail.children[1].offsetLeft - rail.children[0].offsetLeft
+      sync()
     }
-    function updateCurrent() {
-      const active = (target % cards.length + cards.length) % cards.length
-      for (const [i,{tile}] of cards.entries()) {
-        tile.tabIndex = i === active ? 0 : -1
-        tile.classList.toggle('current',i === active)
-      }
-      counter.textContent = number(active + 1) + ' / ' + number(cards.length)
-      if (rail.contains(document.activeElement)) cards[active].tile.focus({preventScroll:true})
-    }
-    function schedule() {
-      clearTimeout(timer)
-      if (!paused && visible && !hovering && !document.hidden && !drag && !$('dialog[open]')) {
-        timer = setTimeout(() => go(target + 1), 5000)
-      }
-    }
-    function setPaused(value) {
-      paused = value
-      motion.hidden = reduced.matches
-      motion.setAttribute('aria-label',paused ? 'Start category rotation' : 'Pause category rotation')
-      motion.querySelector('path').setAttribute('d',paused ? 'M6 4L19 12L6 20Z' : 'M8 5v14M16 5v14')
-      schedule()
-    }
-    function go(index) {
-      cancelAnimationFrame(frame)
-      const start = position
-      const time = performance.now()
-      target = index
-      const duration = reduced.matches ? 0 : 760
-      function animate(now) {
-        const t = duration ? Math.min(1, (now - time) / duration) : 1
-        const eased = t < .5 ? 2*t*t : 1 - 2*(1-t)**2
-        position = start + (target - start) * eased
-        paint()
-        if (t < 1) frame = requestAnimationFrame(animate)
-        else {
-          updateCurrent()
-          schedule()
-        }
-      }
-      clearTimeout(timer)
-      animate(time)
-    }
-    function move(step) {
-      setPaused(true)
-      go(target + step)
+    function move(direction) {
+      const left = rail.scrollLeft + direction * step
+      rail.scrollTo({left,behavior:reduced.matches ? 'instant' : 'smooth'})
     }
     function show(filter) {
-      cancelAnimationFrame(frame)
       for (const button of $$('[data-filter]')) {
         button.setAttribute('aria-pressed',button.dataset.filter === filter)
       }
-      position = target = 0
-      cards = []
-      rail.replaceChildren()
-      for (const topic of topics) {
-        if (filter !== 'All' && topic.type !== filter) continue
-        const tile = document.createElement('a')
-        tile.className = 'topic'
-        tile.href = categoryURL(topic)
-        tile.draggable = false
-        tile.setAttribute('aria-label',topic.title + ' — ' + topic.projects.length + ' projects')
-        tile.innerHTML = `
-          <div class="topic-face">
-            <div class="card-label">${topic.type}<span>/ ${number(topics.indexOf(topic)+1)}</span></div>
-            ${illustration(topic,topic.cover)}
-            <span class="topic-name">${topic.title}</span>
-            <div class="topic-shade"></div>
-          </div>
+      const visible = topics.filter(topic => filter === 'All' || topic.type === filter)
+      rail.replaceChildren(...visible.map(topic => {
+        const tile=document.createElement('a')
+        tile.href=categoryURL(topic)
+        tile.className='topic'
+        tile.innerHTML=`
+          ${photo(topic,topic.cover)}
           <div class="topic-caption">
+            <span class="card-label">${topic.type}</span>
             <h3>${topic.title}</h3>
-            <span>Explore ${topic.projects.length} projects ${arrow}</span>
+            <span class="card-link">Explore ${topic.projects.length} projects ${arrow}</span>
           </div>`
-        rail.append(tile)
-        cards.push({tile, caption:tile.querySelector('.topic-caption'), shade:tile.querySelector('.topic-shade')})
-      }
-      paint()
-      updateCurrent()
-      schedule()
+        return tile
+      }))
+      count.textContent=visible.length+' categories'
+      rail.scrollLeft=0
+      measure()
     }
-    for (const button of $$('[data-filter]')) button.onclick = () => show(button.dataset.filter)
-    $('#category-prev').onclick = () => move(-1)
-    $('#category-next').onclick = () => move(1)
-    motion.onclick = () => setPaused(!paused)
-    stage.onkeydown = event => {
-      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return
+    for (const button of $$('[data-filter]')) button.onclick=()=>show(button.dataset.filter)
+    prev.onclick=()=>move(-1)
+    next.onclick=()=>move(1)
+    rail.addEventListener('scroll',sync,{passive:true})
+    rail.addEventListener('keydown',event=>{
+      if(event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return
       event.preventDefault()
-      move(event.key === 'ArrowRight' ? 1 : -1)
-    }
-    stage.onfocusin = () => setPaused(true)
-    stage.onpointerenter = event => {
-      hovering = event.pointerType === 'mouse'
-      schedule()
-    }
-    stage.onpointerleave = () => {
-      hovering = false
-      schedule()
-    }
-    // Keep native vertical scrolling and link clicks until a horizontal drag wins.
-    rail.onpointerdown = event => {
-      if (!event.isPrimary || event.button !== 0) return
-      suppressClick = false
-      drag = {id:event.pointerId, x:event.clientX, y:event.clientY, moving:false}
-      clearTimeout(timer)
-    }
-    rail.onpointermove = event => {
-      if (drag?.id !== event.pointerId) return
-      const dx = event.clientX - drag.x
-      if (!drag.moving) {
-        if (Math.abs(dx) < 8 || Math.abs(dx) < Math.abs(event.clientY - drag.y)) return
-        rail.setPointerCapture(event.pointerId)
-        drag.moving = true
-        drag.from = position
-        drag.step = rail.querySelector('.topic:not([hidden])').offsetWidth
-        cancelAnimationFrame(frame)
-        setPaused(true)
-        suppressClick = true
+      const direction=event.key==='ArrowRight' ? 1 : -1
+      const link=event.target.closest('a')
+      if(!link) return move(direction)
+      const neighbor=direction===1 ? link.nextElementSibling : link.previousElementSibling
+      if(neighbor) {
+        neighbor.focus({preventScroll:true})
+        neighbor.scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'})
       }
-      if (!reduced.matches) {
-        position = drag.from - dx / drag.step
-        paint()
-      }
-    }
-    function release(event) {
-      if (drag?.id !== event.pointerId) return
-      const {x,moving,from,step} = drag
-      drag = null
-      if (!moving) return schedule()
-      const delta = (x - event.clientX) / step
-      const advance = Math.abs(delta) > .16 ? Math.sign(delta) * Math.max(1,Math.round(Math.abs(delta))) : 0
-      go(event.type === 'pointercancel' ? Math.round(position) : Math.round(from) + advance)
-    }
-    window.addEventListener('pointerup',release)
-    window.addEventListener('pointercancel',release)
-    rail.onclick = event => {
-      if (suppressClick && event.detail) event.preventDefault()
-      suppressClick = false
-    }
-    new IntersectionObserver(([entry]) => {
-      visible = entry.intersectionRatio >= .5
-      schedule()
-    },{threshold:.5}).observe(stage)
-    document.addEventListener('visibilitychange',schedule)
-    for (const dialog of $$('dialog')) dialog.addEventListener('toggle',schedule)
-    reduced.addEventListener('change',() => {
-      setPaused(true)
-      go(target)
     })
-    setPaused(paused)
     show('All')
+    new ResizeObserver(measure).observe(rail)
   }
 
   function setupCatalog() {
@@ -223,8 +99,8 @@
         const card = document.createElement('article')
         card.className = 'project-card'
         card.innerHTML = `
+          ${photo(topic,index)}
           <div class="card-label">${topic.type}<span>/ ${number(topics.indexOf(topic)+1)}.${number(index+1)}</span></div>
-          ${illustration(topic,index)}
           <h2>${title}</h2>
           <p>${summary}</p>
           <button class="card-link" aria-haspopup="dialog">Apply for this project ${arrow}</button>`

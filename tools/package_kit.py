@@ -28,7 +28,14 @@ for glb in Path('brand/models').glob('*.glb'):
     print(glb, len(obj['meshes']),'meshes')
 def files(path):
     return [p for p in Path(path).rglob('*') if p.is_file() and '__pycache__' not in p.parts]
-web=[Path(f) for f in ['index.html','projects.html','site.css','site.js','contact.js']]+[p for p in files('assets') if p.name not in ('wear.webp','studio.webp','robot.js','robot-preview.webp','led.mp4','esp32.mp4','control.webp','embedded.webp','vision.webp','levitate.webp')]
+web=[Path(f) for f in ['index.html','projects.html','contact.html','site.css','site.js','contact.js']]
+web += [Path('assets')/name for name in [
+    'favicon.svg','logo.svg','preview.jpg','enquiry.js','catalog.js','projects.js',
+    'prototype-lab.webp','studio-kit.webp','workbench-demos.webp',
+    'viewer.js','core.webp','x.glb','xen64.glb','three-license.txt','inter-license.txt','ibm-plex-mono-license.txt',
+    'inter-400.woff2','inter-500.woff2','inter-600.woff2','inter-700.woff2','ibm-plex-mono-500.woff2'
+]]
+web += [Path(f'assets/products-{i}.webp') for i in range(1,12)]
 kit=files('assets')+files('brand')+files('tools')+list(Path('qa').glob('*.py'))+[p for p in Path().iterdir() if p.is_file() and p.suffix in ['.json','.md','.html','.js','.css']]
 for name,items in [('Website',web),('Launch-Kit',kit)]:
     path=Path('Xen64-'+name+'.zip')
