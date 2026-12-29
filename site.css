@@ -408,3 +408,79 @@ body:has(#catalog-page){background:#fafbfc}
   :root{scroll-behavior:auto}
   *,*:before,*:after{transition:none!important;animation:none!important}
 }
+
+/* Project finder and offers */
+.notice{background:#1056d9;color:white;font-size:13px;font-weight:500}
+.notice .wrap,.finder,.benefits>*,.benefits,.deal-tabs{display:flex;align-items:center}
+.notice .wrap{min-height:36px;justify-content:space-between}
+.notice a:hover{text-decoration:underline}
+.top{gap:4%;height:82px}
+.finder{flex:1;max-width:740px}
+.finder input{min-width:0;margin:0;border:1px solid #c1d0e7;border-radius:10px 0 0 10px;background:#f7faff;height:46px;padding:0 16px;font-size:16px}
+.finder button{display:grid;place-items:center;background:var(--blue);color:white;height:46px;width:54px;border-radius:0 10px 10px 0;flex:none}
+.finder button:hover{background:#093fb2}
+header{border-bottom:1px solid var(--line)}
+nav.wrap{justify-content:center;background:#eff5ff;width:100%;gap:3.5vw}
+nav a.offer-link{color:#fff;background:#000;padding:4px 13px;border-radius:6px}
+.catalog-tools{grid-template-columns:minmax(0,460px)}
+#offers{width:min(94vw,1500px);margin:20px auto 0;border-radius:18px;background:white;box-shadow:var(--shadow);overflow:hidden}
+.deals{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-inline:contain}
+.deal{flex:none;width:100%;scroll-snap-align:start;position:relative;isolation:isolate;overflow:hidden}
+.hero{margin:0;border-radius:0;box-shadow:none}
+.stage,.deal-copy{width:90%;margin:auto;padding:38px 0;min-height:clamp(400px,32vw,500px)}
+.art{width:111.12%}
+.hero h1,.deal-copy h2{font-size:clamp(48px,5vw,80px);line-height:1.02;letter-spacing:-.06em;margin:15px 0}
+.deal-copy{display:flex;flex-direction:column;align-items:start;justify-content:center}
+.deal-copy p,.intro p{max-width:min(40vw,43ch);font-size:clamp(16px,1.25vw,20px);line-height:1.5}
+.deal-copy .btn,.intro .buttons{margin-top:24px}
+.deal:not(.hero){background:var(--tint)}
+.student-deal{--tint:#e6efff;--photo:url("assets/studio-kit.webp")}
+.industry-deal{--tint:#fff1dc;--photo:url("assets/products-2.webp");--size:max(525%,2450px) auto;--pos:.5% 6%}
+.first-deal{--tint:#def6f4;--photo:url("assets/workbench-demos.webp");--size:max(312%,1470px) auto;--pos:1% 6%}
+.deal-copy:before{content:"";position:absolute;inset:0 0 0 47%;z-index:-1;background:linear-gradient(90deg,var(--tint),transparent 30%),var(--photo) var(--pos,center) / var(--size,cover) no-repeat}
+.deal-tabs button{flex:1;min-height:58px;font-weight:600;color:#44536b;border-top:3px solid transparent}
+.deal-tabs button:hover,.deal-tabs [aria-pressed=true]{background:#eff5ff;color:var(--blue);border-color:var(--blue)}
+.deal-tabs button:focus-visible{outline-offset:-4px}
+.benefits{justify-content:space-between;padding:34px 0;gap:20px;border-bottom:1px solid var(--line)}
+.benefits>*{gap:12px;font-size:clamp(14px,1.1vw,18px);font-weight:600;line-height:1.35}
+.benefits small{display:block;font-size:.85em;font-weight:400;color:var(--soft);margin-top:4px}
+.benefits svg{color:var(--blue);background:#edf4ff;width:46px;height:46px;padding:11px;border-radius:50%}
+#services{padding:44px 0 24px}
+@media(max-width:960px){
+  .top{gap:12px}
+  nav.wrap{gap:0;justify-content:stretch;background:white}
+  nav a.offer-link{padding-block:12px;justify-self:start}
+  .benefits{display:grid;grid-template-columns:1fr 1fr}
+}
+@media(max-width:740px),(max-aspect-ratio:4/5){
+  .notice span,.notice a:last-child{display:none}
+  .notice .wrap{justify-content:center;min-height:36px}
+  .notice a{display:grid;place-items:center;min-height:36px;width:100%}
+  .top{flex-wrap:wrap;height:auto;padding:10px 0 12px;gap:10px}
+  .finder{order:4;flex-basis:100%}
+  .finder input{height:44px;padding:0 10px}
+  .finder button{height:44px;width:46px}
+  #offers{margin-top:12px;width:min(94vw,640px);border-radius:14px}
+  .stage,.deal-copy{min-height:0;padding:26px 0 0}
+  .hero h1,.deal-copy h2{font-size:clamp(36px,10vw,56px);margin:12px 0}
+  .deal-copy p,.intro p{max-width:100%;font-size:15px;line-height:1.45}
+  .deal-copy .btn,.intro .buttons{margin-top:16px}
+  .deal-copy .btn{min-height:50px;font-size:14px}
+  .hero .art{height:clamp(170px,50vw,270px);margin-top:0}
+  .lab-photo:after{background:linear-gradient(#090a0d,transparent 24%)}
+  .deal-copy{justify-content:flex-start;height:100%;padding-bottom:clamp(170px,50vw,270px)}
+  .industry-deal{--size:max(525%,1150px) auto}
+  .first-deal{--size:max(312%,720px) auto}
+  .deal-copy:before{inset:auto 0 0;height:clamp(170px,50vw,270px);background-image:linear-gradient(var(--tint),transparent 24%),var(--photo)}
+  .deal-tabs button{min-height:56px;font-size:13px;line-height:1.3;padding:4px;text-wrap:balance}
+  .benefits{padding:24px 0;gap:18px 8px}
+  .benefits>*{gap:7px;font-size:13px;letter-spacing:-.025em}
+  .benefits svg{width:32px;height:32px;padding:7px}
+  #services{padding-top:30px}
+}
+@media(max-width:410px){
+  .finder input{font-size:16px;letter-spacing:-.04em}
+  .benefits>*{font-size:12px}
+  .benefits svg{width:27px;height:27px;padding:5px}
+  .deal-tabs button{font-size:12px}
+}

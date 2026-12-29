@@ -22,14 +22,23 @@
   <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></symbol>
 </svg>
 <header>
+  <div class="notice"><div class="wrap">
+    <span>Erode, Tamil Nadu</span>
+    <a href="index.html#offers">Explore project offers &nbsp; →</a>
+    <a href="contact.html">Contact our team</a>
+  </div></div>
   <div class="wrap top">
     <a href="index.html#home"><img class="logo" src="assets/logo.svg" alt="XEN64 Technologies home"></a>
-    <nav id="nav" aria-label="Main">
-      <a href="index.html#home">Home</a><a href="projects.html" aria-current="page">Projects</a><a href="index.html#projects">Demos</a><a href="index.html#process">Process</a><a href="index.html#about">About</a><a href="index.html#faq">FAQ</a><a href="contact.html">Contact</a>
-    </nav>
+    <form class="finder" role="search" action="projects.html">
+      <input type="search" id="search" name="q" aria-label="Search projects" placeholder="Search 110 projects, e.g. ESP32" maxlength="90">
+      <button aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg></button>
+    </form>
     <button class="btn contact" data-start>Start a project <svg><use href="#up"/></svg></button>
     <button id="menu" aria-controls="nav" aria-label="Toggle navigation" aria-expanded="false"><i></i><i></i></button>
   </div>
+    <nav class="wrap" id="nav" aria-label="Main">
+      <a href="index.html#home">Home</a><a href="projects.html" aria-current="page">Projects</a><a href="index.html#projects">Demos</a><a href="index.html#process">Process</a><a href="index.html#about">About</a><a href="index.html#faq">FAQ</a><a class="offer-link" href="index.html#offers">Offers</a><a href="contact.html">Contact</a>
+    </nav>
 </header>
 <main id="catalog-page" class="wrap">
   <a class="textlink" href="index.html#services">← Back to categories</a>
@@ -37,7 +46,6 @@
   <h1><strong id="catalog-title">Project catalog</strong><b>.</b></h1>
   <div class="catalog-tools">
     <select id="category" aria-label="Project category"><option value="">All projects</option></select>
-    <input type="search" id="search" placeholder="Search projects" aria-label="Search projects">
   </div>
   <p id="results" role="status"></p>
   <div id="project-grid"></div>

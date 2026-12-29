@@ -25,17 +25,28 @@
 
 </svg>
 <header>
+  <div class="notice"><div class="wrap">
+    <span>Erode, Tamil Nadu</span>
+    <a href="#offers">Explore project offers &nbsp; →</a>
+    <a href="contact.html">Contact our team</a>
+  </div></div>
   <div class="wrap top">
     <a href="#home"><img class="logo" src="assets/logo.svg" alt="XEN64 Technologies home"></a>
-    <nav id="nav" aria-label="Main">
-      <a href="#home" aria-current="location">Home</a><a href="#services">Projects</a><a href="#projects">Demos</a><a href="#process">Process</a><a href="#about">About</a><a href="#faq">FAQ</a><a href="contact.html">Contact</a>
-    </nav>
+    <form class="finder" role="search" action="projects.html">
+      <input type="search" name="q" aria-label="Search all projects" placeholder="Search 110 projects, e.g. ESP32" maxlength="90">
+      <button aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg></button>
+    </form>
     <button class="btn contact" data-start>Start a project <svg><use href="#up"/></svg></button>
     <button id="menu" aria-controls="nav" aria-label="Toggle navigation" aria-expanded="false"><i></i><i></i></button>
   </div>
+    <nav class="wrap" id="nav" aria-label="Main">
+      <a href="#home" aria-current="location">Home</a><a href="#services">Projects</a><a href="#projects">Demos</a><a href="#process">Process</a><a href="#about">About</a><a href="#faq">FAQ</a><a class="offer-link" href="#offers">Offers</a><a href="contact.html">Contact</a>
+    </nav>
 </header>
 <main>
-  <section class="hero">
+  <section id="offers" aria-label="Project highlights">
+  <div class="deals">
+    <div class="hero deal">
     <div class="wrap stage">
       <div class="art" aria-hidden="true">
         <div class="lab-photo">
@@ -54,8 +65,45 @@
         </div>
       </div>
     </div>
+    </div>
+    <div class="deal student-deal">
+      <div class="deal-copy">
+        <div class="eyebrow">Student project offers</div>
+        <h2>10% off<br>student projects.</h2>
+        <p>Get 10% off your student project. Share your topic, course and deadline to request a quote.</p>
+        <button class="btn primary" data-offer="Student">Ask about offers <svg><use href="#up"/></svg></button>
+      </div>
+    </div>
+    <div class="deal industry-deal">
+      <div class="deal-copy">
+        <div class="eyebrow">Bulk order discount</div>
+        <h2>Ordering for<br>a group?</h2>
+        <p>Ask for a bulk discount on multiple builds. Tell us how many units you need and when.</p>
+        <button class="btn primary" data-offer="Industry">Ask about offers <svg><use href="#up"/></svg></button>
+      </div>
+    </div>
+    <div class="deal first-deal">
+      <div class="deal-copy">
+        <div class="eyebrow">First order discount</div>
+        <h2>New to<br>Xen64?</h2>
+        <p>Ask for a discount on your first order. Send us your project idea to get a personalised quote.</p>
+        <button class="btn primary" data-offer="First">Ask about offers <svg><use href="#up"/></svg></button>
+      </div>
+    </div>
+  </div>
+  <div class="deal-tabs" role="group" aria-label="Project offers">
+    <button aria-pressed="true">Custom builds</button>
+    <button aria-pressed="false">Students −10%</button>
+    <button aria-pressed="false">Bulk orders</button>
+    <button aria-pressed="false">First order</button>
+  </div>
   </section>
-  <div class="tech-strip" aria-label="Technologies we work with"><div class="stack"></div></div>
+  <div class="wrap benefits">
+    <div><svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3M9 9h6v6H9z"/></svg><span>Built in-house<small>Hardware &amp; software</small></span></div>
+    <div><svg viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5zM6 11v6q6 5 12 0v-6m4-2v8"/></svg><span>Project walkthrough<small>Learn how it works</small></span></div>
+    <div><svg viewBox="0 0 24 24"><path d="M12 2 3 6v6q0 6 9 10 9-4 9-10V6zM8 12l3 3 5-6"/></svg><span>MSME registered<small>Erode, Tamil Nadu</small></span></div>
+    <a href="projects.html"><svg viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg><span>110 project ideas<small>11 categories</small></span></a>
+  </div>
   <section class="wrap section" id="services">
     <div class="eyebrow">Project catalog</div>
     <div class="heading">
@@ -102,6 +150,7 @@
       <div id="examples"></div>
     </div>
   </section>
+  <div class="tech-strip" aria-label="Technologies we work with"><div class="stack"></div></div>
   <section id="process" class="section">
     <div class="wrap">
       <div class="eyebrow">Our process</div>

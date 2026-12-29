@@ -94,3 +94,38 @@ for(const [name,path] of tech){
   strip.append(item)
 }
 $('.stack').append(strip)
+
+function setupOffers() {
+  const rail = $('.deals')
+  const tabs = [...$$('.deal-tabs button')]
+  function select(index) {
+    tabs.forEach((tab,i)=>tab.setAttribute('aria-pressed',i===index))
+  }
+  function go(index) {
+    rail.scrollTo({left:index*rail.clientWidth,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
+  }
+  tabs.forEach((tab,i)=>{
+    tab.onclick=()=>go(i)
+    tab.onkeydown=event=>{
+      if(!['ArrowLeft','ArrowRight'].includes(event.key))return
+      event.preventDefault()
+      const next=(i+tabs.length+(event.key==='ArrowRight'?1:-1))%tabs.length
+      tabs[next].focus()
+      go(next)
+    }
+  })
+  rail.addEventListener('scroll',()=>select(Math.round(rail.scrollLeft/rail.clientWidth)),{passive:true})
+  for(const link of $$('a[href="#offers"]'))link.addEventListener('click',()=>go(1))
+  if(location.hash==='#offers')go(1)
+  const offers={
+    Student:'I would like the 10% student discount',
+    Industry:'Please quote a bulk order discount',
+    First:'Please include the first order discount'
+  }
+  for(const button of $$('[data-offer]'))button.onclick=()=>{
+    const key=button.dataset.offer
+    start('',offers[key])
+    if(key==='Student')fields.audience.value='Student'
+  }
+}
+setupOffers()

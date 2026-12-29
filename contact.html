@@ -20,14 +20,23 @@
   <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.6"/></symbol>
 </svg>
 <header>
+  <div class="notice"><div class="wrap">
+    <span>Erode, Tamil Nadu</span>
+    <a href="index.html#offers">Explore project offers &nbsp; →</a>
+    <a href="contact.html">Contact our team</a>
+  </div></div>
   <div class="wrap top">
     <a href="index.html#home"><img class="logo" src="assets/logo.svg" alt="XEN64 Technologies home"></a>
-    <nav id="nav" aria-label="Main">
-      <a href="index.html#home">Home</a><a href="projects.html">Projects</a><a href="index.html#projects">Demos</a><a href="index.html#process">Process</a><a href="index.html#about">About</a><a href="index.html#faq">FAQ</a><a href="contact.html" aria-current="page">Contact</a>
-    </nav>
+    <form class="finder" role="search" action="projects.html">
+      <input type="search" name="q" aria-label="Search all projects" placeholder="Search 110 projects, e.g. ESP32" maxlength="90">
+      <button aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg></button>
+    </form>
     <button class="btn contact" data-start>Start a project <svg><use href="#up"/></svg></button>
     <button id="menu" aria-controls="nav" aria-label="Toggle navigation" aria-expanded="false"><i></i><i></i></button>
   </div>
+    <nav class="wrap" id="nav" aria-label="Main">
+      <a href="index.html#home">Home</a><a href="projects.html">Projects</a><a href="index.html#projects">Demos</a><a href="index.html#process">Process</a><a href="index.html#about">About</a><a href="index.html#faq">FAQ</a><a class="offer-link" href="index.html#offers">Offers</a><a href="contact.html" aria-current="page">Contact</a>
+    </nav>
 </header>
 <main id="contact-page">
   <div class="contact-banner">

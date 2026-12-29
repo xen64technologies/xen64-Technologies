@@ -121,6 +121,12 @@
       $('#results').textContent = count ? count + (count === 1 ? ' project' : ' projects') : 'No matching projects. Try another term or change the category.'
       $('#clear').hidden = count !== 0
     }
+    search.value = new URLSearchParams(location.search).get('q') || ''
+    search.form.onsubmit = event => {
+      event.preventDefault()
+      filter()
+      $('#results').scrollIntoView({block:'start'})
+    }
     search.oninput = filter
     $('#clear').onclick = () => {
       search.value = ''

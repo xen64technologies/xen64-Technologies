@@ -144,6 +144,19 @@ with sync_playwright() as pw:
  p.click('nav a[href="index.html#home"]')
  p.click('nav a[href="contact.html"]')
  assert p.locator('#contact-page').is_visible()
+ p.goto(url)
+ p.set_viewport_size({'width':390,'height':844})
+ for i,phrase in enumerate(['10% student','bulk order','first order'],1):
+  tab=p.locator('.deal-tabs button').nth(i)
+  tab.click()
+  p.wait_for_function("i=>document.querySelectorAll('.deal-tabs button')[i].getAttribute('aria-pressed')==='true'",arg=i)
+  p.locator('[data-offer]').nth(i-1).click()
+  assert phrase in p.input_value('[name=idea]')
+  p.keyboard.press('Escape')
+ p.fill('.finder input','PCB Design Error')
+ p.locator('.finder input').press('Enter')
+ p.wait_for_url('**/projects.html?q=*')
+ assert p.locator('.project-card:visible').count()==1
  assert not errors,errors
  print('PASS',p.url)
  b.close()
